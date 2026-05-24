@@ -1,0 +1,10 @@
+flask
+flask_cors
+langchain
+langchain-community
+langchain-huggingface
+langchain-chroma
+langchain-groq
+python-dotenv
+pypdf
+sentence-transformers

@@ -1,0 +1,89 @@
+                                                                                            Projet Chatbot RAG 100% Open Source – Plan Détaillé
+🔹 Phase 1 : Préparation des données
+Collecte des textes : FAQ, docs produits, emails, etc.
+
+Nettoyage et découpage des documents.
+
+Outils open source :
+
+Python natif (open, split)
+
+NLTK ou spaCy pour le nettoyage linguistique
+
+🔹 Phase 2 : Embeddings + Indexation
+Transformer le texte en vecteurs numériques (embeddings)
+
+Indexer ces vecteurs pour les rechercher rapidement
+
+Outils open source :
+
+sentence-transformers (basé sur HuggingFace)
+
+Modèles comme GTE, BGE (via HuggingFace)
+
+FAISS (Facebook)
+
+ChromaDB (libre, local ou cloud)
+
+🔹 Phase 3 : RAG - Retrieval + Génération
+Récupérer les documents pertinents à partir d'une question
+
+Envoyer contexte + question au modèle de langage
+
+Générer une réponse naturelle
+
+Outils open source :
+
+Retrieval : FAISS ou ChromaDB + LangChain
+
+LLM :
+
+Mistral
+
+LLaMA 2
+
+Zephyr
+
+Déploiement local avec Ollama ou Transformers
+
+🔹 Phase 4 : Orchestration avec LangChain
+Gérer le pipeline : question -> context -> réponse
+
+Chains disponibles :
+
+RetrievalQA
+
+ConversationalRetrievalQA
+
+Outils open source :
+
+LangChain
+
+Alternative : LlamaIndex
+
+🔹 Phase 5 : API + Intégration Web
+Créer un backend API
+
+Envoyer des questions depuis une interface web
+
+Outils open source :
+
+FastAPI pour créer l’API
+
+Frontend : HTML/CSS/JS ou React (libres)
+
+Appels AJAX natifs (fetch)
+
+🔧 Stack Open Source recommandée
+Embeddings : sentence-transformers, GTE, BGE
+
+Vector DB : FAISS, ChromaDB
+
+LLM : Mistral, LLaMA, Zephyr
+
+Orchestration : LangChain ou LlamaIndex
+
+Backend : FastAPI
+
+Frontend : HTML/JS/React
+
