@@ -1,0 +1,158 @@
+<!-- Page d'accueil avec titre en haut et sections -->
+<div class="ai-assistant-page">
+  <div class="main-content">
+    <!-- Header compact en haut -->
+    <div class="header-section">
+      <div class="header-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12,6 12,12 16,14"/>
+        </svg>
+      </div>
+
+      <h1 class="main-title">
+        Votre Assistant IA
+        <span class="title-highlight">Personnel</span>
+      </h1>
+
+      <p class="subtitle">
+        Découvrez une nouvelle façon d'interagir avec l'intelligence artificielle.
+      </p>
+      <p class="subtitle-secondary">
+        Notre chatbot intelligent est là pour répondre à toutes vos questions.
+      </p>
+
+      <div class="header-hint">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Cliquez sur l'icône en bas à droite pour commencer</span>
+      </div>
+    </div>
+
+    <!-- Section des fonctionnalités -->
+    <div class="features-section">
+      <div class="features-grid">
+        <!-- Réponses Instantanées -->
+        <div class="feature-card">
+          <div class="feature-icon blue">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3 class="feature-title">Réponses Instantanées</h3>
+          <p class="feature-description">
+            Obtenez des réponses immédiates à vos questions grâce à notre IA avancée.
+          </p>
+        </div>
+
+        <!-- Interface Intuitive -->
+        <div class="feature-card">
+          <div class="feature-icon green">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+              <path d="M5 3v4"/>
+              <path d="M19 17v4"/>
+              <path d="M3 5h4"/>
+              <path d="M17 19h4"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Interface Intuitive</h3>
+          <p class="feature-description">
+            Une interface moderne et facile à utiliser pour une expérience optimale.
+          </p>
+        </div>
+
+        <!-- Sécurisé & Privé -->
+        <div class="feature-card">
+          <div class="feature-icon purple">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Sécurisé & Privé</h3>
+          <p class="feature-description">
+            Vos conversations sont protégées et restent entièrement confidentielles.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Call to Action -->
+    <div class="cta-section">
+      <h2 class="cta-title">Prêt à commencer ?</h2>
+
+      <button class="cta-button" (click)="toggleChat()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        Assistant disponible 24/7
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Chatbot avec icône professionnelle -->
+<div class="chatbot-container">
+  <div class="chatbot-icon" (click)="toggleChat()" cdkDrag #chatbotIcon>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </svg>
+    <div class="notification-badge" *ngIf="hasNewMessage && !chatOpen"></div>
+  </div>
+
+  <div class="chat-window" [class.show]="chatOpen" #chatWindow>
+    <div class="chat-header">
+      <div class="chat-header-content">
+        <div class="chat-header-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12,6 12,12 16,14"/>
+          </svg>
+        </div>
+        <h2>Assistant IA</h2>
+      </div>
+      <button class="close-btn" (click)="toggleChat()">×</button>
+    </div>
+    <div class="chat-body" #chatBody>
+      <div *ngFor="let message of messages" class="message-container" [ngClass]="{ 'user-container': message.sender === 'user' }">
+        <div class="avatar" *ngIf="message.sender === 'bot'">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="message-bubble" [ngClass]="{ 'user-message': message.sender === 'user', 'bot-message': message.sender === 'bot' }">
+          {{ message.text }}
+        </div>
+      </div>
+      <div *ngIf="isLoading" class="message-container">
+        <div class="avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="message-bubble bot-message loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    <div class="input-section">
+      <input type="text" class="input-field" [(ngModel)]="userQuestion" (keyup.enter)="askQuestion()" placeholder="Posez une question..." [disabled]="isLoading">
+      <button class="send-btn" (click)="askQuestion()" [disabled]="isLoading || !userQuestion.trim()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
